@@ -120,7 +120,7 @@ ui_clear:
     nop
 
 ; Draw text. $a0=string $a1=x $a2=y $a3=color.
-ui_text:
+ui_text_raw:
     addiu  $sp, $sp, -64
     sw     $ra, 60($sp)
     sw     $s0, 56($sp)
@@ -212,6 +212,46 @@ ui_text:
     lw     $s6, 32($sp)
     lw     $s7, 28($sp)
     addiu  $sp, $sp, 64
+    jr     $ra
+    nop
+
+; Draw readable text with a 1-pixel shadow.
+; $a0=string, $a1=x, $a2=y, $a3=color
+ui_text:
+    addiu  $sp, $sp, -40
+    sw     $ra, 36($sp)
+    sw     $s0, 32($sp)
+    sw     $s1, 28($sp)
+    sw     $s2, 24($sp)
+    sw     $s3, 20($sp)
+
+    move   $s0, $a0
+    move   $s1, $a1
+    move   $s2, $a2
+    move   $s3, $a3
+
+    ; shadow
+    move   $a0, $s0
+    addiu  $a1, $s1, 1
+    addiu  $a2, $s2, 1
+    li     $a3, 0x00000000
+    jal    ui_text_raw
+    nop
+
+    ; real text
+    move   $a0, $s0
+    move   $a1, $s1
+    move   $a2, $s2
+    move   $a3, $s3
+    jal    ui_text_raw
+    nop
+
+    lw     $ra, 36($sp)
+    lw     $s0, 32($sp)
+    lw     $s1, 28($sp)
+    lw     $s2, 24($sp)
+    lw     $s3, 20($sp)
+    addiu  $sp, $sp, 40
     jr     $ra
     nop
 
