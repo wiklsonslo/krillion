@@ -9,7 +9,9 @@ ARMIPS must be installed and available on your PATH, or you can set ARMIPS=/path
 
 To build the game on macOS or Linux:
 
+```bash
 ./build.sh
+```
 
 On Windows, use build.bat.
 
