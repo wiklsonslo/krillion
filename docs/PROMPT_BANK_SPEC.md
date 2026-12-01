@@ -1,7 +1,6 @@
 # `prompt_bank` spec (for Role 2)
 
 You own one file: `src/data/prompt_bank.asm`. The engine reads it, never writes it.
-Right now it holds placeholder data; replace the whole file.
 
 ## Rules
 
