@@ -1,9 +1,8 @@
 ;==============================================================================
 ; prompt_bank.asm -- ROLE 2 OWNS THIS FILE.
 ;
-; PLACEHOLDER DATA so the engine can be tested standalone: prompts 1-2 are
-; real, prompts 3-7 are filler. Replace the whole file with the real bank.
-; The exact format is in docs/PROMPT_BANK_SPEC.md. Short version:
+; Seven trivia prompts with four answer choices each.
+; All answer choices have assigned point values.
 ;
 ;   * label `prompt_bank` at the first entry, `prompt_bank_end` right after
 ;     the last one; exactly 7 entries (the build fails otherwise)
@@ -16,48 +15,85 @@
 ;==============================================================================
 .align 4
 prompt_bank:
-    ; ---- prompt 1 ----
-    .word   pb_q1, pb_q1_a, pb_q1_b, pb_q1_c, pb_q1_d
-    .word   25, 10, 100, 50
 
-    ; ---- prompt 2 ----
-    .word   pb_q2, pb_q2_a, pb_q2_b, pb_q2_c, pb_q2_d
-    .word   50, 10, 100, 25
+    ; ---- Prompt 1: Ocean Animals ----
+    .word pb_q1, pb_q1_a, pb_q1_b, pb_q1_c, pb_q1_d
+    .word 25, 100, 10, 50
 
-    ; ---- prompts 3-7: filler, all sharing the same option strings ----
-    .word   pb_q3, pb_fill_a, pb_fill_b, pb_fill_c, pb_fill_d
-    .word   10, 50, 25, 100
-    .word   pb_q4, pb_fill_a, pb_fill_b, pb_fill_c, pb_fill_d
-    .word   10, 50, 25, 100
-    .word   pb_q5, pb_fill_a, pb_fill_b, pb_fill_c, pb_fill_d
-    .word   10, 50, 25, 100
-    .word   pb_q6, pb_fill_a, pb_fill_b, pb_fill_c, pb_fill_d
-    .word   10, 50, 25, 100
-    .word   pb_q7, pb_fill_a, pb_fill_b, pb_fill_c, pb_fill_d
-    .word   10, 50, 25, 100
+    ; ---- Prompt 2: Kitchen Items ----
+    .word pb_q2, pb_q2_a, pb_q2_b, pb_q2_c, pb_q2_d
+    .word 50, 10, 100, 25
+
+    ; ---- Prompt 3: European Countries ----
+    .word pb_q3, pb_q3_a, pb_q3_b, pb_q3_c, pb_q3_d
+    .word 25, 50, 10, 100
+
+    ; ---- Prompt 4: Garage Items ----
+    .word pb_q4, pb_q4_a, pb_q4_b, pb_q4_c, pb_q4_d
+    .word 50, 10, 100, 25
+
+    ; ---- Prompt 5: Zoo Animals ----
+    .word pb_q5, pb_q5_a, pb_q5_b, pb_q5_c, pb_q5_d
+    .word 100, 10, 25, 50
+
+    ; ---- Prompt 6: Beach Items ----
+    .word pb_q6, pb_q6_a, pb_q6_b, pb_q6_c, pb_q6_d
+    .word 25, 100, 10, 50
+
+    ; ---- Prompt 7: Classroom Items ----
+    .word pb_q7, pb_q7_a, pb_q7_b, pb_q7_c, pb_q7_d
+    .word 50, 10, 100, 25
+
 prompt_bank_end:
 
 ;------------------------------------------------------------------------------
 ; Text (after the table so the table stays word-aligned)
 ;------------------------------------------------------------------------------
-pb_q1:      .asciiz "Name a planet in our solar system"
-pb_q1_a:    .asciiz "Mars"              ; 25
-pb_q1_b:    .asciiz "Earth"             ; 10
-pb_q1_c:    .asciiz "Neptune"           ; 100
-pb_q1_d:    .asciiz "Saturn"            ; 50
+; ---- Question 1 ----
+pb_q1:      .asciiz "Name an animal that lives in the ocean"
+pb_q1_a:    .asciiz "Dolphin"           ; 25
+pb_q1_b:    .asciiz "Nudibranch"        ; 100
+pb_q1_c:    .asciiz "Fish"              ; 10
+pb_q1_d:    .asciiz "Anglerfish"        ; 50
 
-pb_q2:      .asciiz "Name a MIPS register"
-pb_q2_a:    .asciiz "$ra"               ; 50
-pb_q2_b:    .asciiz "$zero"             ; 10
-pb_q2_c:    .asciiz "$k1"               ; 100
-pb_q2_d:    .asciiz "$sp"               ; 25
+; ---- Question 2 ----
+pb_q2:      .asciiz "Name something found in a kitchen"
+pb_q2_a:    .asciiz "Ricer"             ; 50
+pb_q2_b:    .asciiz "Spoon"             ; 10
+pb_q2_c:    .asciiz "Garlic Press"      ; 100
+pb_q2_d:    .asciiz "Blender"           ; 25
 
-pb_q3:      .asciiz "Placeholder prompt 3"
-pb_q4:      .asciiz "Placeholder prompt 4"
-pb_q5:      .asciiz "Placeholder prompt 5"
-pb_q6:      .asciiz "Placeholder prompt 6"
-pb_q7:      .asciiz "Placeholder prompt 7"
-pb_fill_a:  .asciiz "Obvious answer"    ; 10
-pb_fill_b:  .asciiz "Sharp answer"      ; 50
-pb_fill_c:  .asciiz "Solid answer"      ; 25
-pb_fill_d:  .asciiz "Deep-cut answer"   ; 100
+; ---- Question 3 ----
+pb_q3:      .asciiz "Name a country in Europe"
+pb_q3_a:    .asciiz "Portugal"          ; 25
+pb_q3_b:    .asciiz "Moldova"           ; 50
+pb_q3_c:    .asciiz "France"            ; 10
+pb_q3_d:    .asciiz "Liechtenstein"     ; 100
+
+; ---- Question 4 ----
+pb_q4:      .asciiz "Name something found in a garage"
+pb_q4_a:    .asciiz "Extension Cord"    ; 50
+pb_q4_b:    .asciiz "Toolbox"           ; 10
+pb_q4_c:    .asciiz "Air Compressor"    ; 100
+pb_q4_d:    .asciiz "Ladder"            ; 25
+
+; ---- Question 5 ----
+pb_q5:      .asciiz "Name an animal you might see at a zoo"
+pb_q5_a:    .asciiz "Red Panda"         ; 100
+pb_q5_b:    .asciiz "Lion"              ; 10
+pb_q5_c:    .asciiz "Penguin"           ; 25
+pb_q5_d:    .asciiz "Flamingo"          ; 50
+
+; ---- Question 6 ----
+pb_q6:      .asciiz "Name something people bring to the beach"
+pb_q6_a:    .asciiz "Cooler"            ; 25
+pb_q6_b:    .asciiz "Playing cards"     ; 100
+pb_q6_c:    .asciiz "Towel"             ; 10
+pb_q6_d:    .asciiz "Speaker"           ; 50
+
+; ---- Question 7 ----
+pb_q7:      .asciiz "Name something found in a classroom"
+pb_q7_a:    .asciiz "Projector"         ; 50
+pb_q7_b:    .asciiz "Teacher"           ; 10
+pb_q7_c:    .asciiz "Pencil Sharpener"  ; 100
+pb_q7_d:    .asciiz "Whiteboard"        ; 25
