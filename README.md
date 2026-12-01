@@ -5,28 +5,29 @@ Each round has 7 prompts. Each prompt shows 4 options worth 10, 25, 50 or 100 po
 
 ## Build and run
 
-```bash
-./build.sh          # -> build/trivia.exe   (Windows: build.bat)
-./build.sh run      # build, then launch PCSX-Redux on it
-```
+ARMIPS must be installed and available on your PATH, or you can set ARMIPS=/path/to/armips.
 
-`armips` must be on your PATH, or set `ARMIPS=/path/to/armips`.
-In PCSX-Redux you can also use **File → Load binary** and pick `build/trivia.exe`.
-The game runs in PCSX-Redux and displays a graphical interface using custom pixel artwork, an 8×8 bitmap font, and PlayStation GPU rendering commands.
+To build the game on macOS or Linux:
 
-To launch the game:
+./build.sh
 
-Run ./build.sh in the project terminal to compile the game.
+On Windows, use build.bat.
+
+To launch the game in PCSX-Redux:
 
 Open PCSX-Redux.
 
-Select File → Load Binary and open build/trivia.exe.
+Select File → Load Binary.
 
-Click Emulation → Start in the top menu bar to begin running the game.
+Navigate to build/trivia.exe and open it.
 
-The Krillion title screen should appear. Press Start or X to begin playing.
+Select Emulation → Start to run the game.
 
-The interface includes a title screen, seven trivia questions, answer selection, a countdown timer, scoring results, and a final score screen. The Logs window can also be used to monitor engine activity and debug messages.
+Press Start or X on the title screen to begin.
+
+The game displays a graphical interface using custom pixel artwork, an 8×8 bitmap font, and PlayStation GPU rendering commands.
+
+The interface includes a title screen, seven trivia questions, answer selection, a countdown timer, scoring results, and a final score screen. The Logs window is also available for debugging.
 
 ## Who owns what
 
@@ -56,21 +57,12 @@ The text renderer uses an 8×8 bitmap font, while the interface includes highlig
 
 Additional graphics implementation details are available in docs/KRILLION_GRAPHICS.md.
 
-## Expected log (first prompt)
+## Gameplay and Testing
 
-```
-[engine] boot
-[engine] -> TITLE
-[gfx] ======== TRIVIA ========
-[gfx] Press START or X to begin
-[snd] START
-[engine] -> ROUND
-[engine] -> PROMPT
+Krillion consists of seven trivia questions, each with four possible answers. Players use the D-pad to navigate between choices and press X to select an answer before the 12-second timer expires.
 
-[gfx] ---- PROMPT 1 of 7 ----  (score 0)
-[gfx] Name a planet in our solar system
-[gfx]   1) Mars   [25 pts]
-...
-[gfx] cursor -> 1) Mars
-[gfx] timer: 12 s
-```
+Each answer is worth 10, 25, 50, or 100 points, with rarer answers receiving higher scores. If the timer expires, the player receives zero points for that question.
+
+After each question, the game displays the points earned and the player's updated total score. After all seven questions, the final score is displayed and the player can restart.
+
+The game was built using ARMIPS and tested in PCSX-Redux. Testing includes controller navigation, answer selection, scoring, timer functionality, question progression, and restarting the game.
