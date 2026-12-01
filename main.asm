@@ -18,7 +18,7 @@
 ;   src/engine/bios.asm         BIOS call wrappers
 ;   src/engine/globals.asm      engine variables (RAM)
 ;   src/engine/strings.asm      engine debug text, state/tier name tables
-;   src/data/prompt_bank.asm    ROLE 2: the 7 prompts (placeholder for now)
+;   src/data/prompt_bank.asm    ROLE 2: the 7 prompts
 ;   src/hooks/graphics.asm      ROLE 3: draw hooks (TTY stubs for now)
 ;   src/hooks/sound.asm         ROLE 3: sound hooks (TTY stubs for now)
 ;
