@@ -5,8 +5,7 @@
 ;  Output : build/trivia.exe -- PS-X EXE (0x800-byte header, code at 0x80010000)
 ;  Build  : ./build.sh   (macOS / Linux)      build.bat   (Windows)
 ;  Run    : PCSX-Redux -> File > Load binary -> build/trivia.exe
-;           Until Role 3's graphics land, every screen is printed as text to
-;           the BIOS TTY, which PCSX-Redux shows in its Logs window.
+;          The game uses GPU graphics, with BIOS TTY output for debugging.
 ;
 ;  FILES
 ;   main.asm                    this file: entry point + state machine
@@ -19,7 +18,7 @@
 ;   src/engine/globals.asm      engine variables (RAM)
 ;   src/engine/strings.asm      engine debug text, state/tier name tables
 ;   src/data/prompt_bank.asm    ROLE 2: the 7 prompts
-;   src/hooks/graphics.asm      ROLE 3: draw hooks (TTY stubs for now)
+;   src/hooks/graphics.asm      ROLE 3: PS1 GPU graphics and display routines
 ;   src/hooks/sound.asm         ROLE 3: sound hooks (TTY stubs for now)
 ;
 ;------------------------------------------------------------------------------
