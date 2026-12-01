@@ -25,8 +25,7 @@ are source assets, not PS1-executable code.
 
 Use `./build.sh` then File > Load Binary > build/trivia.exe in PCSX-Redux.
 Test the title, all seven questions, cursor movement, timeout, result, final
-score, and restart. This assembly has not been executed in PCSX-Redux by the
-authoring environment.
+score, and restart. The graphics implementation was successfully built using ARMIPS and displayed in PCSX-Redux.
 
 ## Credits
 
