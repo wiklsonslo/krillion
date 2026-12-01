@@ -91,7 +91,6 @@ gfx_draw_prompt:
     sll     $t0, $s1, 2             ; option * 4
     addu    $t0, $s0, $t0
     lw      $a2, PB_OPT_TEXT($t0)   ; a2 = option text
-    lw      $a3, PB_OPT_POINTS($t0) ; a3 = points (debug only)
     addiu   $a1, $s1, 1             ; a1 = option number 1-4
     la      $a0, str_gfx_option
     jal     bios_printf
@@ -244,7 +243,7 @@ str_gfx_prompt_text:
     .ascii  "[gfx] %s"
     .byte   10, 0
 str_gfx_option:
-    .ascii  "[gfx]   %d) %s   [%d pts]"
+    .ascii  "[gfx]   %d) %s"
     .byte   10, 0
 str_gfx_cursor:
     .ascii  "[gfx] cursor -> %d) %s"
