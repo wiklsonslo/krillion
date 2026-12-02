@@ -14,6 +14,9 @@ snd_init:
     sw      $ra, 12($sp)
 
     lui     $t0, 0x1F80
+    li      $t1, 0x0004
+    sh      $t1, 0x1DAC($t0)
+
     li      $t1, 0xC000
     sh      $t1, 0x1DAA($t0)    ; SPUCNT: enable + unmute
 
@@ -101,6 +104,9 @@ play_move:
     sh      $t2, 0x1C04($t0)
     li      $t2, (SPU_ADDR_SND1 >> 3)
     sh      $t2, 0x1C06($t0)
+    li      $t2, 0x000F
+    sh      $t2, 0x1C08($t0)
+    sh      $zero, 0x1C0A($t0)
     li      $t2, 0x0001
     sh      $t2, 0x1D88($t0)    ; key on voice 0
     b       snd_done
@@ -115,6 +121,9 @@ play_confirm:
     sh      $t2, 0x1C14($t0)
     li      $t2, (SPU_ADDR_SND2 >> 3)
     sh      $t2, 0x1C16($t0)
+    li      $t2, 0x000F
+    sh      $t2, 0x1C18($t0)
+    sh      $zero, 0x1C1A($t0)
     li      $t2, 0x0002
     sh      $t2, 0x1D88($t0)    ; key on voice 1
 
