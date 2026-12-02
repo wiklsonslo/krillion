@@ -2,7 +2,11 @@
 
 A trivia game for the PlayStation, made for our MIPS assembly course. It's written in MIPS R3000A assembly, assembled with [ARMIPS](https://github.com/Kingcom/armips), and run in PCSX-Redux.
 Each round has 7 prompts. Each prompt shows 4 options worth 10, 25, 50 or 100 points. Move the highlight with the D-pad and lock in an answer with **X** before the 12-second timer runs out.
+## Gameplay & Audio Demo
 
+![Krillion Gameplay Demo](docs/Krillion%20gif.gif)
+
+[Watch full gameplay video with PS1 SPU sound effects (MP4)](docs/Krillion_Full_Game.mp4)
 ## Build and run
 
 ARMIPS must be installed and on your PATH, or set `ARMIPS=/path/to/armips`.
