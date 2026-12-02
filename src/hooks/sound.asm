@@ -2,10 +2,8 @@
 ; sound.asm -- ROLE 3 OWNS THIS FILE.
 ;------------------------------------------------------------------------------
 
-.include "constants.inc"
-
-.set SPU_ADDR_SND1, 0x1010      ; skip first 0x1010 bytes (capture buffers)
-.set SPU_ADDR_SND2, 0x18000
+SPU_ADDR_SND1 equ 0x1010        ; skip first 0x1010 bytes (capture buffers)
+SPU_ADDR_SND2 equ 0x18000
 
 ;------------------------------------------------------------------------------
 ; snd_init -- one-time SPU setup. Called once at boot.
@@ -48,6 +46,7 @@ spu_upload:
 
 wait_xfer:
     lhu     $t2, 0x1DAE($t0)
+    nop                         ; load delay
     andi    $t2, $t2, 0x0400    ; wait for transfer busy bit to clear
     bnez    $t2, wait_xfer
     nop
@@ -57,6 +56,7 @@ upload_loop:
     beqz    $a1, upload_done
     nop
     lhu     $t3, 0($a0)
+    nop                         ; load delay
     sh      $t3, 0x1DA8($t0)    ; push to SPU FIFO
     addiu   $a0, $a0, 2
     addiu   $a1, $a1, -1
@@ -122,7 +122,6 @@ snd_done:
     jr      $ra
     nop
 
-.section .rodata
 .align 4
 snd1_data:
     .incbin "src/data/sound1.raw"
